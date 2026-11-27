@@ -1,0 +1,13 @@
+spring:
+  jpa:
+    defer-datasource-initialization: true
+    show-sql: false
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:sqls/docker-data.sql
+email:
+  log-only: ${PROVAFACIL_EMAIL_LOG_ONLY:true}
+
+jwt:
+  secret: ${JWT_SECRET:}

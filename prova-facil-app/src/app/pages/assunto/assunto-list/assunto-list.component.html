@@ -1,0 +1,42 @@
+<p-toast/>
+<p-confirmDialog/>
+<header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">Assuntos</h1>
+  </div>
+  <p-button label="Novo assunto" icon="pi pi-plus" (onClick)="cadastrar()" />
+</header>
+<p-panel class="pf-panel">
+  <div>
+    <p-table class="pf-table"
+      [value]="assuntoResponse"
+      [rowsPerPageOptions]="[10, 20, 30]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+      responsiveLayout="scroll">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>#</th>
+          <th>Assunto </th>
+          <th>Ações</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-assunto let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ assunto.nome }}</td>
+          <td>@if (assunto.editavel !== false) { <div class="pf-table-actions">
+            <button pButton icon="pi pi-pencil" aria-label="Editar" [outlined]="true"
+                    class="p-button-rounded p-button-sm" (click)="editar(assunto)"></button>
+            <button pButton icon="pi pi-trash" aria-label="Excluir" [outlined]="true" class="p-button-rounded p-button-danger p-button-sm"
+                    (click)="excluir(assunto)"></button>
+          </div> } @else { <span>Somente leitura</span> }</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="3" class="pf-empty">Nenhum assunto cadastrado.</td></tr>
+      </ng-template>
+    </p-table>
+  </div>
+</p-panel>

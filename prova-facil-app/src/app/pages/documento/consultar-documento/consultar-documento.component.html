@@ -1,0 +1,68 @@
+  <header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">Consultar documentos</h1>
+  </div>
+</header>
+<p-panel class="pf-panel"><div class="pf-form">
+    <div>
+      <div class="pf-grid">
+        <div class="pf-field">
+          <label for="cdEvento">Codigo do Evento:</label>
+          <input pInputText id="cdEvento" [(ngModel)]="cdEv" aria-describedby="cdEvento-help"/>
+        </div>
+        <div class="pf-field">
+          <label for="nrDocumento">Nº Documento AFI:</label>
+          <input pInputText id="nrDocumento" aria-describedby="nrDocumento-help"/>
+        </div>
+      </div>
+      <div class="pf-grid">
+        <div class="pf-field">
+          <label for="nrDocumento">Período Referência:</label>
+          <p-datePicker class="inline-grid"
+                      [(ngModel)]="rangeDates"
+                      selectionMode="range"
+                      [readonlyInput]="true"/>
+        </div>
+        <div class="pf-field">
+          <label for="nrDocumento">Historico:</label>
+          <input type="text" pInputText/>
+        </div>
+      </div>
+      <div class="pf-grid">
+        <div class="pf-field">
+          <label for="nrDocumento"> Situação Documento:</label>
+          <p-select class="alinhamento-calendar p-dropdown"
+                      [options]="situacaoDocumento"
+                      [(ngModel)]="selectSituacaoDocumento"
+                      optionLabel="nome"
+                      required>
+            <ng-template let-situ pTemplate="selectedItem">
+              {{ situ.situacao }} - {{ situ.descricao }}
+            </ng-template>
+            <ng-template let-situ pTemplate="item">
+              {{ situ.situacao }} - {{ situ.descricao }}
+            </ng-template>
+          </p-select>
+        </div>
+        <div class="pf-field">
+          <label for="nrDocumento">Serie:</label>
+          <p-select class="alinhamento-calendar"
+                      [options]="tipoDocumento"
+                      [(ngModel)]="selectTipoDocumento"
+                      optionLabel="nome"
+                      required>
+            <ng-template let-tipo pTemplate="selectedItem">
+              {{ tipo.codigo }} - {{ tipo.nome }}
+            </ng-template>
+            <ng-template let-tipo pTemplate="item">
+              {{ tipo.codigo }} - {{ tipo.nome }}
+            </ng-template>
+          </p-select>
+        </div>
+      </div>
+      <div class="pf-actions">
+        <p-button label="Pesquisar" [outlined]="true" severity="info" outlined/>
+        <p-button class="ml-4" [outlined]="true" label="Limpar" severity="danger" outlined/>
+      </div>
+    </div>
+  </div></p-panel>

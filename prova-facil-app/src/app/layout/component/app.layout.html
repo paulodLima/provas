@@ -1,0 +1,97 @@
+<div class="pf-shell" (keydown.escape)="fecharMenu()">
+  <a class="pf-skip" href="#conteudo-principal" (click)="pularParaConteudo($event)">Pular para o conteúdo</a>
+  @if (menuMobile()) {
+    <button class="pf-menu-backdrop" type="button" aria-label="Fechar menu" (click)="fecharMenu()"></button>
+  }
+  <aside class="pf-side" id="menu-principal" [class.expandido]="menuFixo()" [class.mobile-aberto]="menuMobile()">
+    <div class="pf-side-brand">
+      <a routerLink="/inicio" (click)="fecharMenu()" class="pf-mark" aria-label="Prova Fácil">
+        <i class="pi pi-book" aria-hidden="true"></i>
+      </a>
+      <span class="pf-side-name">Prova Fácil</span>
+      <button class="pf-side-close" type="button" aria-label="Fechar menu" (click)="fecharMenu()">
+        <i class="pi pi-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav aria-label="Menu principal">
+      <a class="pf-side-link" [routerLink]="inicio.url" [class.ativo]="estaAtivo(inicio)" title="Início"
+         [attr.aria-current]="estaAtivo(inicio) ? 'page' : null" aria-label="Início" (click)="fecharMenu()">
+        <i class="pi pi-home" aria-hidden="true"></i><span>Início</span>
+      </a>
+      @for (grupo of grupos; track grupo.titulo) {
+        <div class="pf-side-group">
+          <button type="button" class="pf-side-group-title" (click)="alternarGrupo(grupo.titulo)"
+                  [attr.aria-expanded]="!recolhidos().includes(grupo.titulo)">
+            {{ grupo.titulo }}
+            <i class="pi" [class.pi-chevron-down]="!recolhidos().includes(grupo.titulo)"
+               [class.pi-chevron-right]="recolhidos().includes(grupo.titulo)" aria-hidden="true"></i>
+          </button>
+          <div [class.pf-side-group-closed]="recolhidos().includes(grupo.titulo)">
+            @for (item of grupo.itens; track item.url) {
+              <a class="pf-side-link" [routerLink]="item.url" [class.ativo]="estaAtivo(item)" [title]="item.label"
+                 [attr.aria-current]="estaAtivo(item) ? 'page' : null" [attr.aria-label]="item.label" (click)="fecharMenu()">
+                <i class="pi" [class]="item.icon" aria-hidden="true"></i><span>{{ item.label }}</span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </nav>
+    <div class="pf-side-footer">
+      <button type="button" class="pf-side-link" (click)="alternarMenu()"
+              [attr.aria-pressed]="menuFixo()" [attr.aria-label]="menuFixo() ? 'Recolher menu' : 'Fixar menu aberto'"
+              [title]="menuFixo() ? 'Recolher menu' : 'Fixar menu aberto'">
+        <i class="pi pi-thumbtack" aria-hidden="true"></i><span>Menu fixado</span>
+      </button>
+    </div>
+  </aside>
+  <div class="pf-workspace">
+    <header class="pf-topbar">
+      <button class="pf-icon-button pf-mobile-open" type="button" aria-label="Abrir menu" aria-controls="menu-principal"
+              [attr.aria-expanded]="menuMobile()" (click)="menuMobile.set(true)">
+        <i class="pi pi-bars" aria-hidden="true"></i>
+      </button>
+      <span class="pf-topbar-title">{{ titulo() }}</span>
+      <div class="pf-nav-search">
+        <label>
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <input type="search" aria-label="Buscar páginas" placeholder="Buscar páginas" autocomplete="off"
+                 [value]="busca()" (input)="busca.set($any($event.target).value); atalhosAbertos.set(false)">
+        </label>
+        @if (busca().trim()) {
+          <nav class="pf-topbar-popover" aria-label="Resultados da busca">
+            @for (item of resultados(); track item.url) {
+              <a [routerLink]="item.url" (click)="fecharMenu()"><i class="pi" [class]="item.icon" aria-hidden="true"></i>{{ item.label }}</a>
+            } @empty {
+              <p>Nenhuma página encontrada.</p>
+            }
+          </nav>
+        }
+      </div>
+      <div class="pf-topbar-actions">
+        @if (atalhos.length) {
+          <button type="button" class="pf-icon-button pf-shortcut-toggle" aria-label="Acesso rápido" title="Acesso rápido"
+                  [attr.aria-expanded]="atalhosAbertos()" (click)="atalhosAbertos.set(!atalhosAbertos()); busca.set('')">
+            <i class="pi pi-plus" aria-hidden="true"></i>
+          </button>
+        }
+        <button type="button" class="pf-icon-button" (click)="alternarTema()"
+                [attr.aria-label]="layout.isDarkTheme() ? 'Ativar modo claro' : 'Ativar modo escuro'">
+          <i class="pi" [class.pi-sun]="layout.isDarkTheme()" [class.pi-moon]="!layout.isDarkTheme()" aria-hidden="true"></i>
+        </button>
+        <span class="pf-avatar" [title]="nome" [attr.aria-label]="nome">{{ iniciais }}</span>
+        <button type="button" class="pf-logout" (click)="sair()">Sair</button>
+      </div>
+      @if (atalhosAbertos()) {
+        <nav class="pf-topbar-popover pf-shortcut-menu" aria-label="Acesso rápido">
+          @for (item of atalhos; track item.url) {
+            <a [routerLink]="item.url" (click)="fecharMenu()"><i class="pi" [class]="item.icon" aria-hidden="true"></i>{{ item.label }}</a>
+          }
+        </nav>
+      }
+    </header>
+    <main class="pf-content" id="conteudo-principal" tabindex="-1" (click)="fecharMenu()">
+      <router-outlet />
+    </main>
+  </div>
+</div>

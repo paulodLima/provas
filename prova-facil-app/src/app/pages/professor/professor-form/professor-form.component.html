@@ -1,0 +1,94 @@
+<p-toast />
+<p-confirmDialog />
+<header class="pf-page-head">
+  <h1 class="pf-title">Professores</h1>
+  <p-button label="Cadastrar professor" icon="pi pi-user-plus" routerLink="/inicio/professores/novo" />
+</header>
+
+<p-panel class="pf-panel">
+  @if (erroLista) {
+    <div role="alert" class="pf-actions">
+      <span>{{ erroLista }}</span>
+      <p-button label="Tentar novamente" severity="secondary" [outlined]="true" (onClick)="listar()" />
+    </div>
+  } @else {
+    <p-table class="pf-table" [value]="professores" dataKey="id"
+             [loading]="carregando" [paginator]="professores.length > 10" [rows]="10"
+             [tableStyle]="{ 'min-width': '42rem' }">
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="nome">Professor <p-sortIcon field="nome" /></th>
+          <th>Disciplinas</th>
+          <th>Séries</th>
+          <th>Acesso</th>
+          <th>Ações</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-professor>
+        <tr>
+          <td>
+            <strong>{{ professor.nome }}</strong>
+            <span class="detalhe">{{ professor.email }}</span>
+            @if (mostrarEscola && professor.escolaNome) {
+              <span class="detalhe">{{ professor.escolaNome }}</span>
+            }
+          </td>
+          <td>
+            @for (disciplina of professor.disciplinas; track disciplina.codigo; let ultima = $last) {
+              {{ disciplina.descricao }}{{ ultima ? '' : ', ' }}
+            } @empty { Nenhuma }
+          </td>
+          <td>
+            @for (serie of professor.series; track serie.id; let ultima = $last) {
+              {{ serie.nome }}{{ ultima ? '' : ', ' }}
+            } @empty { Nenhuma }
+          </td>
+          <td><p-tag [value]="professor.ativo ? 'Ativo' : 'Bloqueado'" [severity]="professor.ativo ? 'success' : 'danger'" /></td>
+          <td>
+            <div class="pf-table-actions">
+              <p-button label="Editar vínculos" icon="pi pi-pencil" size="small" severity="secondary" [text]="true"
+                        [disabled]="carregando || carregandoEditor || salvando" (onClick)="abrirEdicao(professor)" />
+              <p-button [label]="professor.ativo ? 'Bloquear' : 'Reativar'"
+                        [severity]="professor.ativo ? 'danger' : 'secondary'" size="small" [text]="true"
+                        [disabled]="carregando || carregandoEditor || salvando" (onClick)="confirmarAcesso(professor)" />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        @if (!carregando) {
+          <tr><td colspan="5" class="pf-empty">Nenhum professor vinculado.</td></tr>
+        }
+      </ng-template>
+    </p-table>
+  }
+</p-panel>
+
+<p-dialog header="Editar vínculos" [(visible)]="editorAberto" [modal]="true"
+          [closable]="!salvando" [closeOnEscape]="!salvando"
+          [style]="{ width: '42rem', maxWidth: 'calc(100vw - 2rem)' }">
+  <form class="pf-form" (ngSubmit)="salvarEdicao()">
+    <strong>{{ professorSelecionado?.nome }}</strong>
+    <div class="pf-grid">
+      <div class="pf-field">
+        <label for="edicao-disciplinas">Disciplinas</label>
+        <p-multiselect inputId="edicao-disciplinas" name="disciplinas" [options]="materias" [filter]="true"
+                       optionLabel="descricao" optionValue="codigo" [(ngModel)]="edicao.disciplinaIds"
+                       placeholder="Selecione as disciplinas" appendTo="body" [disabled]="salvando" />
+      </div>
+      <div class="pf-field">
+        <label for="edicao-series">Séries</label>
+        <p-multiselect inputId="edicao-series" name="series" [options]="series" [filter]="true"
+                       optionLabel="nome" optionValue="id" [(ngModel)]="edicao.serieIds"
+                       placeholder="Selecione as séries" appendTo="body" [disabled]="salvando" />
+      </div>
+    </div>
+    @if (erroEdicao) {
+      <div class="text-red-700" role="alert">{{ erroEdicao }}</div>
+    }
+    <div class="pf-actions">
+      <p-button label="Salvar" type="submit" [loading]="salvando" [disabled]="salvando" />
+      <p-button label="Cancelar" severity="secondary" [outlined]="true" [disabled]="salvando" (onClick)="editorAberto = false" />
+    </div>
+  </form>
+</p-dialog>

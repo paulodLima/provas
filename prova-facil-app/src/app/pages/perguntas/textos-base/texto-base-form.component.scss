@@ -1,0 +1,23 @@
+.seletor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin: 1rem 0;
+
+  .pf-field { flex: 1 1 15rem; }
+}
+
+.opcao-questao { max-width: min(65vw, 38rem); white-space: normal; overflow-wrap: anywhere; }
+.questoes-vinculadas { margin: 1rem 0 0; padding: 0; list-style: none; }
+.questoes-vinculadas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 0;
+  border-top: 1px solid var(--pf-line);
+}
+.posicao { color: var(--pf-accent); min-width: 1.5rem; font-weight: 600; }
+.questao { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+small { display: block; color: var(--pf-muted); }

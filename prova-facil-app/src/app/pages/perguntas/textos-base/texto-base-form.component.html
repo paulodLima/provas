@@ -1,0 +1,93 @@
+<header class="pf-page-head">
+  <h1 class="pf-title">{{ id ? 'Editar texto-base' : 'Novo texto-base' }}</h1>
+  <a pButton routerLink="/inicio/perguntas/textos-base" class="p-button-outlined">Voltar para textos-base</a>
+</header>
+
+<p-panel class="pf-panel">
+  @if (carregando()) {
+    <p role="status">Carregando formulário…</p>
+  } @else if (erroCarga()) {
+    <p role="alert">{{ erroCarga() }}</p>
+    <button pButton class="p-button-outlined" type="button" (click)="carregar()">Tentar novamente</button>
+  } @else {
+    <form class="pf-form" [formGroup]="form" (ngSubmit)="salvar()">
+      <div class="pf-field">
+        <label for="titulo-texto-base">Título</label>
+        <input pInputText id="titulo-texto-base" formControlName="titulo" maxlength="150" required>
+      </div>
+      <div class="pf-field">
+        <label for="conteudo-texto-base">Texto-base</label>
+        <textarea pTextarea id="conteudo-texto-base" formControlName="texto" rows="9" maxlength="20000" required></textarea>
+      </div>
+
+      <section aria-labelledby="titulo-questoes-vinculadas">
+        <h2 class="pf-section-title" id="titulo-questoes-vinculadas">Questões vinculadas</h2>
+        <p>Selecione questões do seu banco e organize a ordem do bloco.</p>
+        @if (disponiveis().length) {
+          <div class="seletor">
+            <div class="pf-field">
+              <label for="questao-texto-base">Questão do banco</label>
+              <p-select inputId="questao-texto-base" [options]="disponiveis()" optionLabel="enunciado" optionValue="id"
+                        [filter]="true" filterBy="enunciado,serie,assunto" placeholder="Buscar ou selecionar questão"
+                        [ngModel]="questaoSelecionada()" (ngModelChange)="questaoSelecionada.set($event)"
+                        [ngModelOptions]="{ standalone: true }">
+                <ng-template #item let-questao>
+                  <div class="opcao-questao">
+                    <div>{{ questao.enunciado }}</div>
+                    <small>{{ questao.serie }} · {{ questao.assunto }}</small>
+                  </div>
+                </ng-template>
+              </p-select>
+            </div>
+            <button pButton class="p-button-outlined" type="button" (click)="vincular()"
+                    [disabled]="questaoSelecionada() === null || salvando()">Vincular questão</button>
+          </div>
+        } @else {
+          <p>Não há outras questões avulsas disponíveis no seu banco.</p>
+        }
+
+        @if (vinculadas().length) {
+          <ol class="questoes-vinculadas" aria-label="Ordem das questões">
+            @for (questao of vinculadas(); track questao.id; let indice = $index) {
+              <li>
+                <span class="posicao" aria-hidden="true">{{ indice + 1 }}</span>
+                <div class="questao">
+                  <strong>{{ questao.enunciado }}</strong>
+                  <small>{{ questao.serie }} · {{ questao.assunto }}</small>
+                </div>
+                <div class="pf-actions">
+                  <button pButton type="button" class="p-button-outlined p-button-sm"
+                          [attr.aria-label]="'Subir questão ' + (indice + 1)"
+                          [disabled]="indice === 0 || salvando()" (click)="mover(indice, -1)">
+                    <i class="pi pi-arrow-up" aria-hidden="true"></i>
+                  </button>
+                  <button pButton type="button" class="p-button-outlined p-button-sm"
+                          [attr.aria-label]="'Descer questão ' + (indice + 1)"
+                          [disabled]="indice === vinculadas().length - 1 || salvando()" (click)="mover(indice, 1)">
+                    <i class="pi pi-arrow-down" aria-hidden="true"></i>
+                  </button>
+                  <button pButton type="button" class="p-button-outlined p-button-sm"
+                          [attr.aria-label]="'Desvincular questão ' + (indice + 1)" [disabled]="salvando()"
+                          (click)="desvincular(questao.id)">Desvincular</button>
+                </div>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p>Nenhuma questão vinculada. Você pode salvar o texto e vincular questões depois.</p>
+        }
+      </section>
+
+      @if (erroSalvar()) {
+        <p class="text-red-700" role="alert">{{ erroSalvar() }}</p>
+      }
+      <div class="pf-actions">
+        <button pButton type="submit"
+                [disabled]="form.invalid || !form.controls.titulo.value.trim() || !form.controls.texto.value.trim() || salvando()">
+          {{ salvando() ? 'Salvando…' : 'Salvar texto-base' }}
+        </button>
+        <a pButton routerLink="/inicio/perguntas/textos-base" class="p-button-outlined">Cancelar</a>
+      </div>
+    </form>
+  }
+</p-panel>

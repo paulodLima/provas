@@ -1,0 +1,142 @@
+.pf-shell {
+  height: 100dvh;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  overflow: hidden;
+  background: var(--pf-background);
+}
+
+.pf-skip {
+  position: fixed;
+  inset: auto auto auto 16px;
+  translate: 0 -150%;
+  z-index: 70;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--pf-paper);
+  color: var(--pf-ink);
+}
+
+.pf-skip:focus { translate: 0 0; }
+.pf-workspace { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.pf-content { flex: 1; min-height: 0; min-width: 0; overflow: auto; padding: 4px 4px 18px; scrollbar-width: thin; scrollbar-color: var(--pf-line) transparent; }
+.pf-content:focus-visible { outline-offset: -3px; }
+
+.pf-side {
+  width: 66px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 9px;
+  border-radius: 22px;
+  background: var(--pf-side);
+  color: #f3eee6;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px #3a342d24;
+  overflow: hidden;
+  transition: width .2s ease;
+}
+
+.pf-side.expandido { width: 224px; padding-inline: 11px; }
+.pf-side nav { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.pf-side-brand { display: flex; align-items: center; gap: 12px; min-height: 61px; padding-bottom: 16px; margin-bottom: 6px; border-bottom: 1px solid #ffffff26; }
+.pf-side-name { display: none; color: #fff; font-size: 14px; font-weight: 400; white-space: nowrap; }
+.pf-side-link {
+  width: 44px;
+  height: 44px;
+  margin: 2px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #f0ece4;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pf-side-link i { flex: 0 0 16px; text-align: center; }
+.pf-side-link span, .pf-side-group-title { display: none; }
+.pf-side-link:hover, .pf-side-link[aria-pressed='true'] { background: #ffffff22; color: #fff; }
+.pf-side-link.ativo { background: linear-gradient(140deg, #afb695, #b8935a); color: #262a20; font-weight: 650; box-shadow: 0 2px 10px #3a342d29; }
+.pf-side-group { border-top: 1px solid #ffffff1a; padding-top: 6px; margin-top: 8px; }
+.pf-side-footer { border-top: 1px solid #ffffff26; margin-top: 6px; padding-top: 8px; }
+.pf-side-link:focus-visible, .pf-side-group-title:focus-visible, .pf-side-close:focus-visible { outline-color: #fff; outline-offset: -2px; }
+
+.pf-side:is(.expandido, .mobile-aberto) {
+  .pf-side-name, .pf-side-link span { display: block; }
+  .pf-side-link { width: 100%; justify-content: flex-start; gap: 12px; padding-inline: 12px; }
+  .pf-side-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-side-group { border: 0; }
+  .pf-side-group-title { color: #edeadc; width: 100%; padding: 9px 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; text-align: left; cursor: pointer; }
+  .pf-side-group-title i { font-size: 9px; }
+  .pf-side-group-closed { display: none; }
+}
+
+.pf-topbar {
+  position: relative;
+  z-index: 10;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border: 1px solid var(--pf-glass-line);
+  border-radius: 16px;
+  background: var(--pf-glass);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: var(--pf-shadow);
+}
+
+.pf-topbar-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--pf-title); font-size: 18px; }
+.pf-topbar-actions { display: flex; flex: none; align-items: center; gap: 10px; }
+.pf-icon-button, .pf-logout, .pf-nav-search label {
+  color: var(--pf-muted);
+  background: var(--pf-button);
+  border: 1px solid var(--pf-glass-line);
+}
+
+.pf-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+.pf-icon-button:hover, .pf-icon-button[aria-expanded='true'], .pf-logout:hover { background: var(--pf-tint); color: var(--pf-ink); }
+.pf-logout { padding: 9px 14px; border-radius: 10px; font-size: 12px; cursor: pointer; }
+.pf-avatar { display: inline-grid; place-items: center; border: 2px solid #ffffff80; border-radius: 50%; width: 44px; height: 44px; background: #afb695; color: #293024; font-size: 13px; font-weight: 650; }
+.pf-nav-search { position: relative; }
+.pf-nav-search label { display: flex; align-items: center; gap: 8px; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+.pf-nav-search input { width: clamp(105px, 15vw, 180px); min-width: 0; color: var(--pf-ink); background: transparent; }
+.pf-nav-search input::placeholder { color: var(--pf-muted); opacity: 1; }
+.pf-topbar-popover { position: absolute; inset: calc(100% + 8px) 0 auto auto; width: min(300px, calc(100vw - 40px)); max-height: 420px; overflow: auto; padding: 8px; border: 1px solid var(--pf-line); border-radius: 12px; background: var(--pf-paper); box-shadow: var(--pf-shadow); }
+.pf-topbar-popover a { display: flex; gap: 10px; align-items: center; padding: 10px; color: var(--pf-ink); font-size: 13px; border-radius: 8px; }
+.pf-topbar-popover a:hover { background: var(--pf-tint); }
+.pf-topbar-popover p { margin: 0; padding: 8px; color: var(--pf-muted); font-size: 13px; }
+.pf-shortcut-menu { right: 12px; }
+.pf-mobile-open, .pf-side-close, .pf-menu-backdrop { display: none; }
+
+@media (max-width: 850px) {
+  .pf-nav-search { display: none; }
+  .pf-topbar { padding-inline: 14px; gap: 10px; }
+}
+
+@media (max-width: 600px) {
+  .pf-shell { padding: 10px; gap: 10px; }
+  .pf-workspace { gap: 10px; }
+  .pf-side { display: none; }
+  .pf-content { padding-inline: 2px; }
+  .pf-topbar { padding: 10px; gap: 8px; }
+  .pf-topbar-title { font-size: 16px; }
+  .pf-topbar-actions { gap: 5px; }
+  .pf-icon-button, .pf-avatar { width: 34px; height: 34px; }
+  .pf-logout { padding: 7px; }
+  .pf-mobile-open { display: inline-flex; flex: none; }
+  .pf-shortcut-toggle, .pf-side-footer { display: none; }
+  .pf-menu-backdrop { display: block; position: fixed; inset: 0; z-index: 40; background: #2a272370; }
+  .pf-side.mobile-aberto {
+    display: flex;
+    position: fixed;
+    inset: 10px auto 10px 10px;
+    width: min(280px, calc(100vw - 40px));
+    z-index: 50;
+    padding: 16px 11px;
+  }
+  .pf-side.mobile-aberto .pf-side-close { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border-radius: 8px; cursor: pointer; }
+}

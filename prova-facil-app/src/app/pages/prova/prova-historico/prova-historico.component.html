@@ -1,0 +1,90 @@
+<header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">{{ versaoId ? 'Versão ' + versaoId : 'Histórico de provas' }}</h1>
+    @if (detalhe; as dados) {
+      <p>{{ dados.versao.disciplina }} · {{ dados.versao.serie }} · {{ dados.versao.criadaEm | date:'dd/MM/yyyy HH:mm' }}</p>
+    }
+  </div>
+  @if (versaoId) {
+    <a pButton label="Voltar ao histórico" icon="pi pi-arrow-left" [outlined]="true" routerLink="/inicio/prova/historico"></a>
+  } @else {
+    <a pButton label="Gerar prova" icon="pi pi-plus" routerLink="/inicio/prova"></a>
+  }
+</header>
+
+@if (erro) {
+  <p-panel class="pf-panel">
+    <div class="pf-actions">
+      <span role="alert">{{ erro }}</span>
+      <p-button label="Tentar novamente" severity="secondary" [outlined]="true" (onClick)="carregar()" />
+    </div>
+  </p-panel>
+} @else if (carregando && !historico) {
+  <p role="status">Carregando…</p>
+}
+
+@if (!versaoId && historico; as dados) {
+  <p-panel class="pf-panel">
+    <p-table class="pf-table" [value]="dados.versoes" [loading]="carregando" [tableStyle]="{ 'min-width': '32rem' }">
+      <ng-template pTemplate="header">
+        <tr><th>Versão</th><th>Gerada em</th><th>Disciplina</th><th>Série</th><th>Questões</th><th>Ações</th></tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-versao>
+        <tr>
+          <td>{{ versao.id }}</td>
+          <td>{{ versao.criadaEm | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ versao.disciplina }}</td>
+          <td>{{ versao.serie }}</td>
+          <td>{{ versao.totalQuestoes }}</td>
+          <td><a pButton label="Abrir" [text]="true" [attr.aria-label]="'Abrir versão ' + versao.id"
+                 [routerLink]="['/inicio/prova/historico', versao.id]"></a></td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="6" class="pf-empty">Nenhuma prova nesta página.</td></tr>
+      </ng-template>
+    </p-table>
+    @if (pagina > 0 || dados.temProxima) {
+      <div class="pf-actions">
+        <p-button label="Anterior" [outlined]="true" [disabled]="pagina === 0 || carregando" (onClick)="listar(pagina - 1)" />
+        <span>Página {{ pagina + 1 }}</span>
+        <p-button label="Próxima" [outlined]="true" [disabled]="!dados.temProxima || carregando" (onClick)="listar(pagina + 1)" />
+      </div>
+    }
+  </p-panel>
+}
+
+@if (detalhe; as dados) {
+  <p-panel class="pf-panel">
+    <div class="pf-form">
+      @if (pdfUrl) {
+        <div class="pf-actions">
+          <a pButton label="Baixar PDF original" icon="pi pi-download" [href]="pdfArquivo"
+             [attr.download]="'prova-' + versaoId + '.pdf'"></a>
+        </div>
+        <iframe [src]="pdfUrl" class="pf-pdf" title="PDF original da versão"></iframe>
+      }
+      <section aria-labelledby="titulo-gabarito">
+        <h2 id="titulo-gabarito" class="pf-section-title">Gabarito</h2>
+        <p-table class="pf-table" [value]="dados.questoes">
+          <ng-template pTemplate="header">
+            <tr><th>Número</th><th>Questão</th><th>Resposta</th></tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-questao>
+            <tr>
+              <td>{{ questao.numero }}</td>
+              <td>{{ questao.enunciado }}</td>
+              <td>
+                @if (questao.alternativaCorreta != null) {
+                  <strong>{{ letra(questao.alternativaCorreta) }}</strong> · {{ questao.alternativas[questao.alternativaCorreta - 1] }}
+                } @else {
+                  {{ questao.respostaCorreta || 'Sem resposta cadastrada' }}
+                }
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </section>
+    </div>
+  </p-panel>
+}

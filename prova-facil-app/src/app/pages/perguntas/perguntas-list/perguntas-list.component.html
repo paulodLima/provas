@@ -1,0 +1,105 @@
+<p-toast/>
+<p-confirmDialog/>
+<header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">Banco de questões</h1>
+    <p>Busque e revise suas questões.</p>
+  </div>
+  <a routerLink="textos-base" class="p-button p-button-outlined">Textos-base</a>
+</header>
+<p-panel class="pf-panel">
+  <div>
+    <p-table class="pf-table"
+      #dt
+      [value]="perguntas"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 20, 30]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+      [globalFilterFields]="['enunciado','assunto.nome','respostaCorreta']"
+      responsiveLayout="scroll">
+      <ng-template pTemplate="caption">
+        <input pInputText type="search" class="pf-search" aria-label="Pesquisar questões"
+               placeholder="Pesquisar por enunciado, assunto ou resposta"
+               (input)="onFilterInputChange($event)" />
+      </ng-template>
+      <ng-template pTemplate="header">
+        <tr>
+          <th>#</th>
+          <th pSortableColumn="enunciado">Enunciado
+            <p-sortIcon field="enunciado" class="floatin"/>
+          </th>
+          <th pSortableColumn="tipo">Tipo
+            <p-sortIcon field="tipo" class="floatin"/>
+          </th>
+          <th pSortableColumn="serie.nome">Série
+            <p-sortIcon field="serie.nome" class="floatin"/>
+          </th>
+          <th pSortableColumn="assunto.nome">Assunto
+            <p-sortIcon field="assunto.nome" class="floatin"/>
+          </th>
+          <th>Professor</th>
+          <th pSortableColumn="dataCriacao">Criada em
+            <p-sortIcon field="dataCriacao" class="floatin"/>
+          </th>
+          <th>Ações</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-pergunta let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>
+        <span pTooltip="{{ pergunta.enunciado }}" tooltipPosition="top" tooltipStyleClass="meu-tooltip-longo">
+          {{ pergunta.enunciado | slice:0:50 }}{{ pergunta.enunciado.length > 50 ? '...' : '' }}
+        </span>
+          </td>
+          <td>{{ pergunta.tipo }}</td>
+          <td>{{ pergunta.serie.nome }}</td>
+          <td>{{ pergunta.assunto.nome }}</td>
+          <td>{{ pergunta.professor.nome }}</td>
+          <td>{{ pergunta.dataCriacao | date: 'dd/MM/yyyy' }}</td>
+          <td><div class="pf-table-actions">
+            <button pButton icon="pi pi-eye" aria-label="Visualizar" [outlined]="true" class="p-button-rounded p-button-sm"
+                    (click)="visualizar(pergunta)"></button>
+            <button pButton icon="pi pi-pencil" aria-label="Editar" [outlined]="true"
+                    class="p-button-rounded p-button-sm" (click)="editar(pergunta)"></button>
+            <button pButton icon="pi pi-trash" aria-label="Excluir" [outlined]="true" class="p-button-rounded p-button-danger p-button-sm"
+                    (click)="excluir(pergunta)"></button>
+          </div></td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="8" class="pf-empty">Nenhuma questão encontrada.</td></tr>
+      </ng-template>
+    </p-table>
+  </div>
+  <p-dialog styleClass="pf-dialog"
+    header="Detalhes da questão"
+    [(visible)]="modalVisivel"
+    [modal]="true"
+    [style]="{ width: '600px' }"
+    [closable]="true"
+    [dismissableMask]="true"
+  >
+    <div *ngIf="perguntaSelecionada">
+      <p><strong>Enunciado:</strong></p>
+      <p>{{ perguntaSelecionada.enunciado }}</p>
+
+      <p >
+        <strong>✔ Resposta Correta:</strong>
+      </p>
+      <p >{{ perguntaSelecionada.respostaCorreta }}</p>
+      <div>
+        <strong >✖ Alternativas Erradas:</strong>
+        <ul class="mt-2">
+          <li *ngFor="let errada of perguntaSelecionada.alternativasErradas" >
+            {{ errada.texto }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </p-dialog>
+
+</p-panel>

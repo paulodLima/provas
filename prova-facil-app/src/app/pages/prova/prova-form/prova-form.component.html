@@ -1,0 +1,152 @@
+<p-toast/>
+<p-confirmDialog/>
+<header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">Gerar prova</h1>
+  </div>
+  <a pButton label="Histórico de provas" icon="pi pi-history" [outlined]="true" routerLink="/inicio/prova/historico"></a>
+</header>
+<p-panel class="pf-panel">
+  <form [formGroup]="form" class="pf-form" enctype="multipart/form-data">
+    <h2 class="pf-section-title">Quantidade de questões</h2>
+    <div class="pf-grid">
+      <div class="pf-field">
+        <label for="prova-totalQuestoes">Total de questões</label>
+        <p-inputNumber inputId="prova-totalQuestoes"
+          formControlName="totalQuestoes"
+          class="inline-grid"
+          locale="pt-BR"/>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('totalQuestoes')?.touched && form.get('totalQuestoes')?.hasError('required')">
+          O campo Total de questões é obrigatório.
+        </p>
+      </div>
+
+      <div class="pf-field">
+        <label for="prova-facil">Fáceis</label>
+        <p-inputNumber inputId="prova-facil"
+          formControlName="facil"
+          class="inline-grid"
+          locale="pt-BR"/>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('facil')?.touched && form.get('facil')?.hasError('required')">
+          O campo de perguntas fáceis é obrigatório.
+        </p>
+      </div>
+
+      <div class="pf-field">
+        <label for="prova-medio">Médias</label>
+        <p-inputNumber inputId="prova-medio"
+          formControlName="medio"
+          class="inline-grid"
+          locale="pt-BR"/>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('medio')?.touched && form.get('medio')?.hasError('required')">
+          O campo de perguntas médio é obrigatório.
+        </p>
+      </div>
+
+      <div class="pf-field">
+        <label for="prova-dificil">Difíceis</label>
+        <p-inputNumber inputId="prova-dificil"
+          formControlName="dificil"
+          class="inline-grid"
+          locale="pt-BR"/>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('dificil')?.touched && form.get('dificil')?.hasError('required')">
+          O campo de perguntas difíceis é obrigatório.
+        </p>
+      </div>
+    </div>
+    <h2 class="pf-section-title">Conteúdo da prova</h2>
+    <div class="pf-grid">
+      <div class="pf-field">
+        <label for="prova-serie">Série</label>
+        <p-select inputId="prova-serie"  class="inline-grid"
+                  [options]="seriesResponse"
+                  formControlName="serie"
+                  optionLabel="nome"
+                  optionValue="id"
+                  required>
+          <ng-template let-serie pTemplate="selectedItem">
+            {{ serie.nome }}
+          </ng-template>
+          <ng-template let-serie pTemplate="item">
+            {{ serie.nome }}
+          </ng-template>
+        </p-select>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('serie')?.touched && form.get('serie')?.hasError('required')">
+          O campo série é obrigatório.
+        </p>
+      </div>
+
+      <div class="pf-field">
+        <label for="prova-disciplina">Disciplina</label>
+        <p-select inputId="prova-disciplina"  class="inline-grid"
+                  [options]="disciplinas"
+                  (onChange)="onDisciplinaChange($event.value)"
+                  formControlName="disciplina"
+                  optionLabel="descricao"
+                  optionValue="codigo"
+                  required>
+          <ng-template let-serie pTemplate="selectedItem">
+            {{ serie.descricao }}
+          </ng-template>
+          <ng-template let-serie pTemplate="item">
+            {{ serie.descricao }}
+          </ng-template>
+        </p-select>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('disciplina')?.touched && form.get('disciplina')?.hasError('required')">
+          Selecione uma disciplina.
+        </p>
+      </div>
+
+      <div class="pf-field">
+        <label for="prova-assunto">Assunto</label>
+        <p-multiselect inputId="prova-assunto"  class="inline-grid"
+                  [options]="assuntoResponse"
+                  formControlName="assunto"
+                  optionLabel="nome"
+                  optionValue="id"
+                  required>
+          <ng-template let-tipo pTemplate="selectedItem">
+            {{ tipo.nome }}
+          </ng-template>
+          <ng-template let-tipo pTemplate="item">
+            {{ tipo.nome }}
+          </ng-template>
+        </p-multiselect>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('assunto')?.touched && form.get('assunto')?.hasError('required')">
+          O campo assunto é obrigatório.
+        </p>
+      </div>
+      <div class="pf-field">
+        <label for="prova-nota">Nota</label>
+        <p-inputNumber inputId="prova-nota"
+          formControlName="nota"
+          class="inline-grid"
+          locale="pt-BR"/>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('nota')?.touched && form.get('nota')?.hasError('required')">
+          O campo de nota é obrigatório.
+        </p>
+      </div>
+    </div>
+    <div class="pf-actions">
+      <button pButton type="button" [label]="gerando ? 'Gerando PDF…' : 'Gerar PDF'"
+              [disabled]="!valido || gerando" (click)="gerarProvaPdf()"></button>
+      <p class="pf-summary" role="status">Questões a distribuir: {{ restante }}</p>
+    </div>
+  </form>
+
+  <p *ngIf="erroSorteio" class="text-red-700 text-sm" role="alert">{{ erroSorteio }}</p>
+  @if (versaoId) {
+    <div class="pf-actions">
+      <a pButton label="Abrir versão e gabarito" [routerLink]="['/inicio/prova/historico', versaoId]"></a>
+    </div>
+  }
+  <iframe *ngIf="pdfUrl" [src]="pdfUrl" class="pf-pdf" title="Prévia da prova em PDF"></iframe>
+</p-panel>

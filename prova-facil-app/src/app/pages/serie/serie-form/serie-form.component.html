@@ -1,0 +1,39 @@
+<p-toast />
+<p-confirmDialog/>
+<header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">Vincular séries</h1>
+    <p>Escolha as séries em que você leciona.</p>
+  </div>
+</header>
+<p-panel class="pf-panel">
+  <div>
+    <form [formGroup]="form" class="pf-form" enctype="multipart/form-data">
+      <div class="pf-grid">
+        <div class="pf-field">
+          <label for="serie-serie">Séries</label>
+          <p-multiselect inputId="serie-serie"
+
+            name="serie"
+            [options]="series"
+            formControlName="serie"
+            optionLabel="nome"
+            optionValue="id"
+            placeholder="Selecione a série"
+            [filter]="true"
+            class="w-full"
+            required>
+          </p-multiselect>
+          <p class="text-red-700 text-sm"
+             *ngIf="form.get('serie')?.touched && form.get('serie')?.hasError('required')">
+            Selecione pelo menos uma série.
+          </p>
+        </div>
+      </div>
+      <div class="pf-actions">
+        <p-button label="Salvar" (click)="salvar()" [disabled]="!form.valid"/>
+        <p-button [outlined]="true" label="Cancelar" (click)="cancelar()" severity="secondary"/>
+      </div>
+    </form>
+  </div>
+</p-panel>

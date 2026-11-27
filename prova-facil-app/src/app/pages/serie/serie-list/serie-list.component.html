@@ -1,0 +1,42 @@
+<p-toast/>
+<p-confirmDialog/>
+<header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">Séries</h1>
+  </div>
+  <p-button label="Vincular séries" icon="pi pi-plus" (onClick)="cadastrar()" />
+</header>
+<p-panel class="pf-panel">
+  <div>
+    <p-table class="pf-table"
+      [value]="seriesResponse"
+      [rowsPerPageOptions]="[10, 20, 30]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+      responsiveLayout="scroll">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>#</th>
+          <th pSortableColumn="nome">Série </th>
+         <!-- <th>Ações</th>-->
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-serie let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ serie.nome }}</td>
+          <!--  <td><div class="pf-table-actions">
+             <button pButton icon="pi pi-pencil" aria-label="Editar" [outlined]="true"
+                     class="p-button-rounded p-button-sm" (click)="editar(serie)"></button>
+             <button pButton icon="pi pi-trash" aria-label="Excluir" [outlined]="true" class="p-button-rounded p-button-danger p-button-sm"
+                     (click)="excluir(serie)"></button>
+           </div></td>-->
+         </tr>
+       </ng-template>
+       <ng-template pTemplate="emptymessage">
+        <tr><td colspan="2" class="pf-empty">Nenhuma série vinculada.</td></tr>
+      </ng-template>
+    </p-table>
+   </div>
+ </p-panel>

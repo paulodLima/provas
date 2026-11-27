@@ -1,0 +1,170 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="prova" language="java" columnCount="2" pageWidth="595" pageHeight="842" columnWidth="272" columnSpacing="10" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="efbe2bd5-afa8-4b8e-a6d7-04d3890c03fc">
+	<dataset name="Dataset1" uuid="4a09ee43-2769-4ecb-8c90-35bb2c6b3db8">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<query language="sql"><![CDATA[]]></query>
+	</dataset>
+	<dataset name="AlternativasDataset" uuid="bc300286-901e-4ad9-9770-67eadd76a34f">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<query language="sql"><![CDATA[]]></query>
+		<field name="texto" class="java.lang.String"/>
+		<variable name="altIndex" calculation="Count" class="java.lang.Integer">
+			<expression><![CDATA[new Integer(0)]]></expression>
+		</variable>
+	</dataset>
+	<parameter name="serie" class="java.lang.String"/>
+	<parameter name="professor" class="java.lang.String"/>
+	<parameter name="disciplina" class="java.lang.String"/>
+	<parameter name="logoSecretaria" class="byte[]"/>
+	<parameter name="logoEscola" class="byte[]"/>
+	<parameter name="dataHora" class="java.lang.String"/>
+	<parameter name="nota" class="java.lang.Long"/>
+	<parameter name="nomeEscola" class="java.lang.String"/>
+	<parameter name="estado" class="java.lang.String"/>
+	<query language="sql"><![CDATA[]]></query>
+	<field name="enunciado" class="java.lang.String"/>
+	<field name="alternativas" class="java.util.List"/>
+	<field name="tipo" class="java.lang.String"/>
+	<field name="imagem" class="byte[]"/>
+	<field name="grupoImpressao" class="java.lang.String"/>
+	<field name="textoBase" class="java.lang.String"/>
+	<variable name="Variable_1" class="java.lang.String"/>
+	<group name="BlocoDeQuestoes" keepTogether="true">
+		<expression><![CDATA[$F{grupoImpressao}]]></expression>
+		<groupHeader>
+			<band height="36" splitType="Stretch">
+				<printWhenExpression><![CDATA[$F{textoBase} != null]]></printWhenExpression>
+				<element kind="textField" x="18" y="0" width="254" height="36" fontName="Serif" fontSize="11.0" textAdjust="StretchHeight">
+					<expression><![CDATA[$F{textoBase}]]></expression>
+					<box bottomPadding="5"/>
+				</element>
+			</band>
+		</groupHeader>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="213" splitType="Stretch">
+		<element kind="staticText" uuid="b1fc1893-e758-4e9b-bc6b-746e99473991" x="92" y="40" width="378" height="40" fontSize="12.0" bold="true">
+			<text><![CDATA[]]></text>
+		</element>
+		<element kind="image" uuid="087f2756-bf78-40af-a081-e4f9cfec717d" x="484" y="20" width="60" height="60" linkType="None" linkTarget="Self">
+			<expression><![CDATA[$P{logoSecretaria}]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="6597b4d4-0dc1-4087-b415-a0b8515dd39d" x="11" y="100" width="532" height="20" fontSize="13.0" linkType="None" linkTarget="Self" bold="true">
+			<expression><![CDATA["Avaliação Bimestral De " + $P{disciplina}]]></expression>
+		</element>
+		<element kind="staticText" uuid="3fa77811-2fcc-487e-a23e-95b57cd33d7b" x="140" y="20" width="274" height="20" fontSize="9.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[SECRETARIA DE EDUCAÇÃO, CULTURA E ESPORTE]]></text>
+		</element>
+		<element kind="line" uuid="7822d140-51b5-43c9-866a-fef53c79e6db" mode="Transparent" x="11" y="90" width="533" height="1">
+			<pen lineColor="rgba(0, 0, 0, 0.39607844)"/>
+		</element>
+		<element kind="image" uuid="f87b5c09-069b-4922-a75b-a63922639fcf" x="11" y="20" width="60" height="60" linkType="None" linkTarget="Self">
+			<expression><![CDATA[$P{logoEscola}]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="ec798472-e7d3-430b-b937-ba7e7897f2f5" x="370" y="120" width="174" height="20" fontSize="12.0" linkTarget="Self">
+			<expression><![CDATA[$P{disciplina}]]></expression>
+		</element>
+		<element kind="staticText" uuid="3cb1f7fa-ef9c-490c-907e-0998ce3e411a" x="310" y="120" width="60" height="20" fontSize="12.0" bold="false">
+			<text><![CDATA[Disciplina:]]></text>
+		</element>
+		<element kind="staticText" uuid="3b44379d-60b2-49f3-9d0f-bc98d2405323" x="180" y="140" width="107" height="20" fontSize="12.0" bold="false">
+			<text><![CDATA[Turma: A,B,C,D]]></text>
+		</element>
+		<element kind="staticText" uuid="94645edd-84d9-4ef2-ab84-46c595ee6699" x="10" y="140" width="38" height="20" fontSize="12.0" bold="false">
+			<text><![CDATA[Série:]]></text>
+		</element>
+		<element kind="textField" uuid="35d01726-3001-4bdc-a61f-db23a20f63cf" x="49" y="140" width="76" height="20" fontSize="12.0">
+			<expression><![CDATA[$P{serie}]]></expression>
+		</element>
+		<element kind="textField" uuid="e011a102-93ec-4efb-a732-a0e11e1e4807" x="84" y="120" width="226" height="20" fontSize="12.0">
+			<expression><![CDATA[$P{professor}]]></expression>
+		</element>
+		<element kind="staticText" uuid="4430aa8c-3feb-49f1-9ccf-4b538f5a1a21" x="11" y="120" width="80" height="20" fontSize="12.0" bold="false">
+			<text><![CDATA[Professor(a):]]></text>
+		</element>
+		<element kind="staticText" uuid="0623106a-6402-46a5-aa61-bf69242a4c50" x="10" y="160" width="350" height="20" fontSize="11.0" bold="false">
+			<text><![CDATA[Nome:___________________________________________________]]></text>
+		</element>
+		<element kind="staticText" uuid="6c54ee32-1aea-4180-83f3-c9c88542a452" x="370" y="160" width="174" height="20" fontSize="11.0" bold="false">
+			<text><![CDATA[Número:______     Data:________]]></text>
+		</element>
+		<element kind="staticText" uuid="3c135aa7-4c4a-4f45-9184-911cc43f5bd0" x="310" y="140" width="40" height="20" fontSize="12.0" bold="false">
+			<text><![CDATA[Valor: ]]></text>
+		</element>
+		<element kind="textField" uuid="4e43477f-404e-4a94-9ca1-fab28aa74c64" x="343" y="140" width="114" height="20" fontSize="12.0">
+			<expression><![CDATA[$P{nota}]]></expression>
+		</element>
+		<element kind="textField" uuid="c2e48a92-e95b-4237-a878-b45d577f3336" x="92" y="40" width="378" height="40" fontSize="12.0" bold="true" hTextAlign="Center">
+			<expression><![CDATA[$P{nomeEscola}]]></expression>
+		</element>
+		<element kind="textField" uuid="383c5c44-8434-427a-883d-81387d89e8da" x="140" y="8" width="274" height="12" fontSize="9.0" bold="true" hTextAlign="Center">
+			<expression><![CDATA[$P{estado}]]></expression>
+		</element>
+	</title>
+	<detail>
+		<band height="273" splitType="Stretch">
+			<element kind="frame" uuid="902f48fe-2ccb-4852-a16f-826bfd34a931" positionType="Float" x="18" y="0" width="254" height="272" removeLineWhenBlank="true" printInFirstWholeBand="true">
+				<element kind="textField" uuid="c86718bf-cadf-43fb-9e62-80d08fe6e314" positionType="Float" stretchType="NoStretch" x="2" y="0" width="252" height="20" fontName="Serif" fontSize="11.0" textAdjust="StretchHeight" linkTarget="Self" bold="true">
+					<expression><![CDATA["\nQuestão " + $V{REPORT_COUNT} ]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d3a38b3f-c33a-4837-9fab-f90d198d762e"/>
+					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="rgba(0, 0, 0, 0.20784314)"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="rgba(0, 0, 0, 0.0)"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+				</element>
+				<element kind="component" uuid="7e1b512d-0342-4dc5-a836-271abcc790f6" positionType="Float" stretchType="NoStretch" x="2" y="170" width="249" height="20" removeLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$F{tipo}.equals("MULTIPLAESCOLHA")
+]]></printWhenExpression>
+					<component kind="list">
+						<datasetRun uuid="6149d2c0-78bf-4376-934f-999fd6cbeed3" subDataset="AlternativasDataset">
+							<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{alternativas})
+]]></dataSourceExpression>
+						</datasetRun>
+						<contents height="20" width="249">
+							<element kind="textField" uuid="7413315f-e347-49f9-9617-e25b7c6448d6" x="0" y="0" width="235" height="20" fontSize="11.0">
+								<expression><![CDATA["( " + ("" + (char)(96 + $V{altIndex}.intValue())).toUpperCase() + " ) "  + $F{texto}]]></expression>
+							</element>
+						</contents>
+					</component>
+				</element>
+				<element kind="staticText" uuid="b18faaab-057d-4f33-97b1-e691b3ccc4ba" positionType="Float" stretchType="ContainerBottom" x="2" y="190" width="248" height="82" fontSize="12.0" removeLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$F{tipo}.equals("DISSERTATIVA")]]></printWhenExpression>
+					<text><![CDATA[__________________________________
+__________________________________
+__________________________________
+__________________________________
+__________________________________
+__________________________________
+__________________________________]]></text>
+				</element>
+				<element kind="line" uuid="5e6a2d00-6d92-4140-9879-8a46bd2be0ec" positionType="Float" stretchType="ContainerBottom" x="252" y="0" width="1" height="260" forecolor="rgba(0, 0, 0, 0.23137255)"/>
+				<element kind="image" uuid="fe9b79b7-ee96-4c7c-b4e5-1820bd03b80f" positionType="Float" stretchType="NoStretch" x="42" y="20" width="121" height="120" linkType="None" linkTarget="Self" printRepeatedValues="false" removeLineWhenBlank="true">
+					<expression><![CDATA[$F{imagem} != null ? $F{imagem} : null]]></expression>
+				</element>
+				<element kind="textField" uuid="1fd7a681-f795-4c12-ac1c-18b87c44139d" stretchType="NoStretch" x="0" y="140" width="252" height="30" fontName="Serif" fontSize="11.0" textAdjust="StretchHeight" linkTarget="Self" removeLineWhenBlank="true" bold="true">
+					<expression><![CDATA[" \n" + $F{enunciado}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d3a38b3f-c33a-4837-9fab-f90d198d762e"/>
+					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+				</element>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+		</band>
+	</detail>
+	<pageFooter height="66">
+		<element kind="textField" uuid="4be88c7c-76fd-4873-9cb4-8c19a41f55d1" x="435" y="30" width="120" height="20" fontSize="7.0" linkTarget="Self">
+			<expression><![CDATA[$P{dataHora} +"\nPágina " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

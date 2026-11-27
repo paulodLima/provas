@@ -1,0 +1,85 @@
+<p-toast/>
+<p-confirmDialog/>
+<header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">Dados da escola</h1>
+  </div>
+</header>
+<p-panel class="pf-panel">
+  <form [formGroup]="form" class="pf-form" enctype="multipart/form-data">
+    <div class="pf-grid">
+      <div class="pf-field">
+        <label for="escola-nome">Nome da escola</label>
+        <input id="escola-nome" formControlName="nome" pInputText/>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('nome')?.touched && form.get('nome')?.hasError('required')">
+          O campo nome é obrigatório.
+        </p>
+      </div>
+
+      <div class="pf-field">
+        <label for="escola-email">E-mail</label>
+        <input id="escola-email" type="email" autocomplete="email" formControlName="email" pInputText/>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('email')?.touched && form.get('email')?.hasError('required')">
+          O campo de email é obrigatório.
+        </p>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('email')?.touched && form.get('email')?.hasError('email')">
+          Informe um e-mail válido.
+        </p>
+      </div>
+      <div class="pf-field">
+        <label for="escola-estado">Estado</label>
+        <p-select inputId="escola-estado" class="inline-grid"
+                  [options]="estados"
+                  formControlName="estado"
+                  optionLabel="label"
+                  optionValue="label"
+                  placeholder="Selecione o estado"
+                  required>
+          <ng-template let-serie pTemplate="selectedItem" class="text-xs">
+            {{ serie.label }}
+          </ng-template>
+          <ng-template let-serie pTemplate="item" class="text-xs">
+            {{ serie.label }}
+          </ng-template>
+        </p-select>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('estado')?.touched && form.get('estado')?.hasError('required')">
+          O campo estado é obrigatório.
+        </p>
+      </div>
+    </div>
+    <div class="pf-grid pf-grid--wide">
+      <div class="pf-field">
+        <label for="logoEscola">Logo da escola</label>
+        <input class="pf-file" type="file" id="logoEscola" accept="image/*" (change)="selecionarImagem($event, 'logoEscola')" />
+      </div>
+
+      <div class="pf-field">
+        <label for="logoSecretaria">Logo da secretaria de educação</label>
+        <input class="pf-file" type="file" id="logoSecretaria" accept="image/*" (change)="selecionarImagem($event, 'logoSecretaria')" />
+      </div>
+    </div>
+
+    <div class="pf-actions">
+    <button
+      pButton
+      type="button"
+      label="Salvar"
+      [disabled]="form.invalid"
+      (click)="cadastraEscola()"
+    ></button>
+
+    <button
+      pButton
+      label="Cancelar"
+      type="button"
+      severity="secondary"
+      [outlined]="true"
+      (click)="cancelarCadastro()"
+    ></button>
+    </div>
+  </form>
+</p-panel>

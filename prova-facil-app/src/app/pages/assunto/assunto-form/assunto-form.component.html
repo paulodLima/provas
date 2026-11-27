@@ -1,0 +1,48 @@
+<p-toast />
+<p-confirmDialog/>
+<header class="pf-page-head">
+  <div>
+    <h1 class="pf-title">Dados do assunto</h1>
+  </div>
+</header>
+<p-panel class="pf-panel">
+  <div>
+    <form [formGroup]="form" class="pf-form" enctype="multipart/form-data">
+      <div class="pf-grid">
+        <div class="pf-field">
+          <label for="assunto-nome">Descrição</label>
+          <input id="assunto-nome" formControlName="nome" pInputText/>
+          <p class="text-red-700 text-sm"
+             *ngIf="form.get('nome')?.touched && form.get('nome')?.hasError('required')">
+            O campo descrição é obrigatório.
+          </p>
+        </div>
+      <div class="pf-field">
+        <label for="assunto-disciplina">Disciplina</label>
+        <p-select inputId="assunto-disciplina" class="alinhamento-calendar"
+                  [options]="disciplinaResponses"
+                  formControlName="disciplina"
+                  optionLabel="descricao"
+                  optionValue="codigo"
+                  required>
+          <ng-template let-tipo pTemplate="selectedItem">
+            {{ tipo.descricao }}
+          </ng-template>
+          <ng-template let-tipo pTemplate="item">
+            {{ tipo.descricao }}
+          </ng-template>
+        </p-select>
+        <p class="text-red-700 text-sm"
+           *ngIf="form.get('disciplina')?.touched && form.get('disciplina')?.hasError('required')">
+          O campo disciplina é obrigatório.
+        </p>
+      </div>
+      </div>
+
+      <div class="pf-actions">
+        <p-button label="Salvar" (click)="salvar()"/>
+        <p-button [outlined]="true" label="Cancelar" (click)="cancelar()" severity="secondary"/>
+      </div>
+    </form>
+  </div>
+</p-panel>

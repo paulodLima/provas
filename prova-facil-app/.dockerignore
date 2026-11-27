@@ -1,0 +1,9 @@
+.angular
+.firebase
+.git
+.github
+.idea
+dist
+node_modules
+*.exe
+npm-debug.log*
