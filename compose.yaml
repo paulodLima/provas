@@ -1,0 +1,53 @@
+name: prova-facil
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: provafacil
+      POSTGRES_USER: provafacil
+      POSTGRES_PASSWORD: ${PROVA_DB_PASSWORD:-provafacil-local}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/init-postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./prova-facil
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/provafacil
+      SPRING_DATASOURCE_USERNAME: provafacil
+      SPRING_DATASOURCE_PASSWORD: ${PROVA_DB_PASSWORD:-provafacil-local}
+      PROVAFACIL_FRONTEND_URL: http://localhost:${PROVA_PORT:-8080}
+      PROVAFACIL_EMAIL_LOG_ONLY: "true"
+      JWT_SECRET: ${JWT_SECRET:-}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/disciplina"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./prova-facil-app
+    ports:
+      - "127.0.0.1:${PROVA_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/auth/login"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
